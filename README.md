@@ -4,6 +4,9 @@ Remove flicker from your videos, right on your computer.
 
 A local web app that reduces periodic brightness and color flicker in video. Drop a clip, choose an export format, and follow the render in your browser. Use the language menu to switch between English and French.
 
+> [!TIP]
+> **Still see flicker? Run another pass.** Drop the corrected export back into Antiflicker and process it again. You can repeat this as long as each pass visibly improves the clip. Choose a lossless export for intermediate passes if you want to avoid adding compression artifacts each time.
+
 ## Getting started
 
 ### macOS
