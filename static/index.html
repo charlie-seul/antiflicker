@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Antiflicker Local</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<main>
+<header><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><div><h1>Antiflicker Local</h1><p data-i18n="Corriger le scintillement vidéo">Corriger le scintillement vidéo</p></div><label class="language"><span data-i18n="Langue">Langue</span><select id="language"><option value="en">English</option><option value="fr">Français</option></select></label></header>
+<form id="editor">
+<div class="workspace">
+<div class="source-panel">
+<label id="drop" class="drop">
+<input id="file" type="file" accept=".mp4,.mov,.m4v,.mkv">
+<span class="film" aria-hidden="true"><i></i><i></i><i></i></span>
+<span class="arrow" aria-hidden="true">↑</span>
+<strong id="filename" data-i18n="Dépose un rush ici">Dépose un rush ici</strong>
+<span id="filehint" data-i18n="MP4, MOV, M4V, MKV · ou clique pour choisir">MP4, MOV, M4V, MKV · ou clique pour choisir</span>
+</label>
+<video id="preview" controls playsinline preload="metadata" hidden></video>
+</div>
+<div class="controls">
+<div class="options">
+<label><span data-i18n="Format de sortie">Format de sortie</span><select id="profile" required>
+<option value="mp4" data-label="MP4 · Haute qualité avec perte">MP4 · Haute qualité avec perte</option>
+<option value="source" data-label="Identique à la source">Identique à la source</option>
+<option value="size" data-label="MP4 · Taille proche de la source">MP4 · Taille proche de la source</option>
+<option value="mov" data-label="MOV · H.264 haute qualité">MOV · H.264 haute qualité</option>
+<option value="prores" data-label="MOV · ProRes 422 HQ">MOV · ProRes 422 HQ</option>
+<option value="lossless" data-label="MP4 · H.264 sans perte">MP4 · H.264 sans perte</option>
+</select></label>
+<label><span data-i18n="Fréquence">Fréquence</span><select id="frequency">
+<option value="auto" data-i18n="Auto · référence stable, blocs de 5 s">Auto · référence stable, blocs de 5 s</option>
+<option value="5" data-i18n="Fixe · 5 Hz, blocs de 5 s">Fixe · 5 Hz, blocs de 5 s</option>
+<option value="adaptive5" data-i18n="Auto · toutes les 5 s">Auto · toutes les 5 s</option>
+<option value="adaptive2" data-i18n="Auto · toutes les 2 s">Auto · toutes les 2 s</option>
+<option value="manual" data-i18n="Saisie manuelle">Saisie manuelle</option></select></label>
+<label id="manual-label" hidden><span data-i18n="Fréquence en Hz">Fréquence en Hz</span><input id="manual" type="number" min="0.01" step="0.01"></label>
+</div>
+<p class="hint" id="profile-note"></p>
+<div class="output-folder">
+<label for="output-folder" data-i18n="Dossier de sortie">Dossier de sortie</label>
+<div class="folder-controls">
+<input id="output-folder" type="text" spellcheck="false" autocomplete="off" aria-describedby="output">
+<button id="choose-folder" type="button" data-i18n="Choisir…" hidden>Choisir…</button>
+</div>
+<p class="hint" id="folder-error" role="alert" hidden></p>
+</div>
+<details>
+<summary data-i18n="Bilan avec Ollama">Bilan avec Ollama</summary>
+<label><span data-i18n="Modèle local">Modèle local</span><input id="ollama" placeholder="qwen3:8b" maxlength="120"></label>
+<p class="hint" data-i18n="Facultatif. Le modèle reçoit les chiffres du rendu pour les résumer.">Facultatif. Le modèle reçoit les chiffres du rendu pour les résumer.</p>
+</details>
+<button id="submit" disabled type="submit" data-i18n="Corriger la vidéo">Corriger la vidéo</button>
+</div>
+</div>
+</form>
+<section id="status" hidden aria-live="polite">
+<div class="status-line"><strong id="phase"></strong><span id="percent"></span>
+<button id="stop" type="button" data-i18n="Arrêter" hidden>Arrêter</button></div>
+<div id="meter" class="meter">
+<progress id="progress" max="100" value="0" aria-labelledby="phase"></progress>
+<div class="meter-track" aria-hidden="true"><span id="meter-fill"></span></div>
+</div>
+<p class="hint" id="result" hidden></p>
+<p id="note" hidden></p>
+<a id="download" hidden></a>
+</section>
+<footer><span class="dot"></span><span data-i18n="Traitement local">Traitement local</span><span id="output"></span></footer>
+</main>
+</body>
+</html>
